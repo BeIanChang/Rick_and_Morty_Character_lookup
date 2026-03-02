@@ -1,0 +1,43 @@
+<div class="container my-4">
+  <h1 class="mb-3">Character Search</h1>
+
+  <%= form_with url: root_path, method: :get, local: true, class: "row g-2 mb-3" do %>
+    <div class="col-auto">
+      <%= text_field_tag :name, @query, placeholder: "Search name (required)", class: "form-control" %>
+    </div>
+    <div class="col-auto">
+      <%= submit_tag "Search", class: "btn btn-primary" %>
+    </div>
+  <% end %>
+
+  <% if @error.present? %>
+    <div class="alert alert-warning"><%= @error %></div>
+  <% end %>
+
+  <% if @characters.any? %>
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Status</th>
+            <th>Species</th>
+            <th>Image</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @characters.each do |c| %>
+            <tr>
+              <td><%= c["name"] %></td>
+              <td><%= c["status"] %></td>
+              <td><%= c["species"] %></td>
+              <td><%= image_tag c["image"], width: 80, height: 80, alt: c["name"], class: "rounded" %></td>
+              <td><%= link_to "Details", details_path(c["id"]), class: "btn btn-sm btn-outline-secondary" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</div>

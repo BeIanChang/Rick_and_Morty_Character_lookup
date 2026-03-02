@@ -1,0 +1,20 @@
+<div class="container my-4">
+  <%= link_to "← Back", root_path, class: "btn btn-link mb-3" %>
+
+  <h1><%= @character["name"] %></h1>
+
+  <div class="row mt-3">
+    <div class="col-md-4">
+      <%= image_tag @character["image"], class: "img-fluid rounded shadow-sm", alt: @character["name"] %>
+    </div>
+    <div class="col-md-8">
+      <ul class="list-group">
+        <li class="list-group-item"><strong>Status:</strong> <%= @character["status"] %></li>
+        <li class="list-group-item"><strong>Species:</strong> <%= @character["species"] %></li>
+        <li class="list-group-item"><strong>Gender:</strong> <%= @character["gender"] %></li>
+        <li class="list-group-item"><strong>Origin:</strong> <%= @character.dig("origin", "name") %></li>
+        <li class="list-group-item"><strong>Location:</strong> <%= @character.dig("location", "name") %></li>
+      </ul>
+    </div>
+  </div>
+</div>

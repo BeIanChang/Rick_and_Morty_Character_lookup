@@ -32,7 +32,7 @@ heroku open
 ```
 
 ## Heroku Link
-- TBD (add after deploy)
+- https://powerful-plateau-53813-1ec339ff3804.herokuapp.com/
 
 ## Notes
 - Search is required (use the `name` query parameter).
